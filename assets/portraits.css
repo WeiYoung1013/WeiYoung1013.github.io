@@ -1,0 +1,313 @@
+#jh-portraits {
+  --iris: var(--accent);
+  --txt: var(--text);
+  --low: var(--muted);
+  --rule: var(--line);
+  container-type: inline-size;
+  width: min(1188px, 100%);
+  margin: 0 auto;
+  font: 14px/1.4 "Segoe UI", Arial, sans-serif;
+}
+
+#jh-portraits header,
+#jh-portraits .word,
+#jh-portraits header nav:not([hidden]),
+#jh-portraits .affil {
+  display: flex;
+  align-items: center;
+}
+
+#jh-portraits header {
+  margin: 0 4.6%;
+  justify-content: space-between;
+  min-height: clamp(68px,7.4cqw,88px);
+  border-bottom: 1px solid var(--rule);
+  gap: 7px;
+}
+
+#jh-portraits .word svg {
+  width: clamp(56px,5.8cqw,72px);
+  color: var(--txt);
+}
+
+#jh-portraits header nav {
+  gap: clamp(16px,3cqw,32px);
+}
+
+#jh-portraits header nav button {
+  position: relative;
+  border: 0;
+  padding: 10px 0;
+  background: none;
+  color: var(--low);
+  font: 600 clamp(13px,1.42cqw,16px)/1.5 "Segoe UI",sans-serif;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+#jh-portraits header nav button[aria-pressed=true] {
+  color: var(--txt);
+}
+
+#jh-portraits header nav button[aria-pressed=true]:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 5px;
+  width: 100%;
+  height: 3px;
+  background: var(--sun);
+  transform: skew(-25deg);
+}
+
+#jh-portraits header nav button:hover {
+  color: var(--iris);
+}
+
+#jh-portraits .spread {
+  display: grid;
+  position: relative;
+  grid-template-columns: 1.11fr 1fr;
+  align-items: center;
+  padding: 0 3.8% 0 4.7%;
+  gap: 1%;
+}
+
+#jh-portraits .intro {
+  padding: 34px 0;
+  position: relative;
+  z-index: 1;
+}
+
+#jh-portraits .spread {
+  padding-top: clamp(12px,2cqw,26px);
+  padding-bottom: clamp(14px,2cqw,26px);
+}
+
+#jh-portraits .scraps {
+  --paper: light-dark(#fff,#f6f3fd);
+  --pen: light-dark(#342841,#30273d);
+  --tape: light-dark(#beadee,#b69ae9);
+  --sand: light-dark(#ffd384,#ffcb78);
+  --drop: light-dark(#36204822,#0c051b85);
+  --line: light-dark(#52385723,#34304430);
+  --dots: light-dark(#bfb0dc,#685783);
+  --lean: 7deg;
+  position: relative;
+  width: 100%;
+  max-width: 436px;
+  aspect-ratio: 330/290;
+  justify-self: center;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+#jh-portraits .scraps:before {
+  content: "";
+  position: absolute;
+  inset: 5% 1%;
+  background: radial-gradient(circle,var(--dots) .9px,transparent 1.1px) 0 0/14px 14px;
+  mask-image: radial-gradient(ellipse,#000 12%, transparent 76%);
+  opacity: .8;
+}
+
+#jh-portraits .snap {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  width: 44%;
+  margin: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 2.45% 2.45% 0;
+  color: var(--pen);
+  border-radius: 3px;
+  box-shadow: 0 2px 3px var(--drop),1px 7px 13px -3px var(--drop);
+}
+
+#jh-portraits .snap:first-of-type {
+  left: 5%;
+  top: 13%;
+  transform: rotate(calc(0deg - var(--lean)));
+}
+
+#jh-portraits .snap:last-of-type {
+  left: 50%;
+  top: 28%;
+  transform: rotate(var(--lean));
+}
+
+#jh-portraits .snap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 1px;
+}
+
+#jh-portraits .snap:before {
+  content: "";
+  left: 24%;
+  width: 54%;
+  height: 11.5%;
+  top: -5%;
+  background: var(--tape);
+  opacity: .84;
+  position: absolute;
+  transform: rotate(-4deg);
+  clip-path: polygon(0 0,100% 0,97% 21%,100% 40%,98% 60%,100% 82%,99% 100%,0 100%,2% 78%,0 60%,2% 38%,0 20%);
+}
+
+#jh-portraits .snap:last-of-type:before {
+  background: var(--sand);
+  transform: rotate(3deg);
+  left: 22%;
+}
+
+#jh-portraits .snap figcaption {
+  font: 600 clamp(12px,4.45cqw,21px)/1 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 10.5cqw;
+  letter-spacing: -.028em;
+}
+
+#jh-portraits .scraps .pen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+#jh-portraits .word svg {
+  transform: rotate(-3deg);
+}
+
+#jh-portraits .byline {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+#jh-portraits .byline span {
+  font-size: 16px;
+  line-height: 1;
+}
+
+#jh-portraits .affil {
+  gap: 9px;
+  color: var(--low);
+  font: 500 clamp(12px,1.32cqw,15px)/1.4 Consolas,"Segoe UI",monospace;
+  letter-spacing: .01em;
+  flex-wrap: wrap;
+}
+
+#jh-portraits .affil:before {
+  content: "";
+  width: 19px;
+  height: 12px;
+  transform: skew(-19deg);
+  background: repeating-linear-gradient(to right,var(--iris) 0 4px,transparent 4px 7px);
+}
+
+#jh-portraits h1 {
+  font: 750 clamp(44px,7.65cqw,86px)/1.08 "Segoe UI",sans-serif;
+  letter-spacing: -.067em;
+  margin: 10px 0 16px;
+  white-space: nowrap;
+}
+
+#jh-portraits h1 span {
+  color: var(--iris);
+}
+
+#jh-portraits .about {
+  font-size: clamp(14px,2.12cqw,20px);
+  line-height: 1.59;
+  color: var(--low);
+  margin: 0;
+  max-width: 33ch;
+  text-wrap: pretty;
+}
+
+#jh-portraits .byline {
+  font: 600 clamp(12px,1.32cqw,15px)/1.6 "Segoe UI",sans-serif;
+  letter-spacing: .02em;
+  margin-top: 22px;
+}
+
+#jh-portraits .byline span {
+  color: var(--iris);
+  padding: 0 7px;
+}
+
+@container (max-width: 565px) {
+
+  #jh-portraits header {
+    min-height: 58px;
+  }
+
+  #jh-portraits .word svg {
+    width: 48px;
+  }
+
+  #jh-portraits .spread {
+    grid-template-columns: 1fr;
+    padding: 0 6%;
+    gap: 0;
+  }
+
+  #jh-portraits .intro {
+    padding: 25px 0 0;
+  }
+
+  #jh-portraits .scraps {
+    max-width: 300px;
+    margin: 1px auto 7px;
+  }
+
+  #jh-portraits h1 {
+    font-size: clamp(38px,12.8cqw,56px);
+    margin: 10px 0;
+  }
+
+  #jh-portraits .about {
+    max-width: 43ch;
+    font-size: 15px;
+  }
+
+  #jh-portraits .byline {
+    margin-top: 12px;
+  }
+
+}
+
+.shortcuts {
+  margin: 0 4.6%;
+  border-top: 1px solid var(--line);
+  padding-block: 8px;
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 4cqw, 46px);
+  flex-wrap: wrap;
+}
+
+.shortcuts a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(13px, 1.4cqw, 16px);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.shortcuts a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

@@ -1,33 +1,30 @@
 (function () {
-  document.querySelectorAll("[data-copy-email]").forEach((button) => {
-    button.addEventListener("click", async () => {
-      const email = button.getAttribute("data-copy-email");
-      try {
-        await navigator.clipboard.writeText(email);
-        const previous = button.textContent;
-        button.textContent = "Email copied";
-        setTimeout(() => {
-          button.textContent = previous;
-        }, 1400);
-      } catch {
-        window.location.href = `mailto:${email}`;
+  const intro = document.getElementById("jh-portraits");
+  if (intro) {
+    const choices = intro.querySelectorAll("[data-mode]");
+    const sections = intro.querySelectorAll("[data-view]");
+    function updateView() {
+      const mode = location.hash === "#off-duty" ? "play" : "lab";
+      for (const choice of choices) {
+        choice.setAttribute("aria-pressed", String(choice.dataset.mode === mode));
       }
-    });
-  });
+      for (const section of sections) {
+        section.hidden = section.dataset.view !== mode;
+      }
+    }
 
-  const stage = document.querySelector("[data-wallpaper-stage]");
-  if (stage) {
-    stage.addEventListener("pointermove", (event) => {
-      const rect = stage.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      stage.style.setProperty("--tilt-x", `${x * 4}deg`);
-      stage.style.setProperty("--tilt-y", `${-y * 4}deg`);
-    });
-    stage.addEventListener("pointerleave", () => {
-      stage.style.setProperty("--tilt-x", "0deg");
-      stage.style.setProperty("--tilt-y", "0deg");
-    });
+    for (const choice of choices) {
+      choice.addEventListener("click", () => {
+        const url = new URL(location.href);
+        url.hash = choice.dataset.mode === "play" ? "off-duty" : "";
+        if (url.href !== location.href) history.pushState(null, "", url);
+        updateView();
+      });
+    }
+    window.addEventListener("hashchange", updateView);
+    window.addEventListener("popstate", updateView);
+    updateView();
+    intro.querySelector("nav").hidden = false;
   }
 
   const search = document.querySelector("[data-blog-search]");
